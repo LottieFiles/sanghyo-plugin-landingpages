@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Working artifacts
+.ds-extract/
+*.zip
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+
+# Dependencies (if any added later)
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local

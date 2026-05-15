@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LottieFiles for VS Code — Build Lottie animations without leaving your editor</title>
+  <meta name="description" content="Preview, theme, and ship Lottie animations directly inside VS Code, Cursor, and Windsurf." />
+  <meta property="og:title" content="LottieFiles for VS Code" />
+  <meta property="og:description" content="Build Lottie animations without leaving your editor." />
+  <meta property="og:image" content="./assets/images/marketplace/og.png" />
+  <meta name="theme-color" content="#019D91" />
+  <link rel="icon" href="./assets/images/marketplace/lf-logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- =====================================================
+       Fake LottieFiles site header — mirrors lottiefiles.com
+       chrome for visual context. Links are decorative (#) since
+       this is a prototype. The "LottieFiles for VS Code" tab in
+       the sub-nav is the active state.
+       ===================================================== -->
+  <header class="lf-site-nav" role="banner">
+
+    <!-- Top bar: site-wide navigation -->
+    <div class="lf-topbar">
+      <div class="lf-topbar-inner">
+        <a href="#" class="lf-logo" aria-label="LottieFiles">
+          <img src="./assets/logos/lottiefiles-black.svg" alt="LottieFiles" />
+        </a>
+
+        <nav class="lf-menu" aria-label="Site sections">
+          <a href="#">Products<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <a href="#">Integrations<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <a href="#">Tools<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <a href="#">Customers<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <a href="#">Learn<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <a href="#">Pricing</a>
+        </nav>
+
+        <div class="lf-tools">
+          <div class="lf-search" role="search" aria-label="Search animations">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="lf-search-text">Search animations</span>
+            <kbd class="lf-search-kbd">⌘K</kbd>
+          </div>
+
+          <button class="lf-lang" type="button" aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>En</span>
+            <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <a class="lf-dashboard" href="#">My Dashboard</a>
+
+          <span class="lf-avatar" aria-label="Account menu" role="img"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-nav: product tabs (VS Code is active in this prototype) -->
+    <nav class="lf-subnav" aria-label="LottieFiles products">
+      <div class="lf-subnav-inner">
+        <a href="#">LottieFiles Platform</a>
+        <a href="#">Lottie Creator</a>
+        <a href="#">LottieFiles for Figma</a>
+        <a href="#">LottieFiles for After Effects</a>
+        <a href="#" class="is-active" aria-current="page">LottieFiles for VS Code</a>
+        <a href="#">Animations</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- =====================================================
+         Hero — light, text-led. Composite mark, short H1,
+         tight sub, two CTAs, single proof line.
+         ===================================================== -->
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-brand" aria-hidden="true">
+          <img class="brand-mark" src="./assets/logos/lottiefiles.png" alt="" width="64" height="64" />
+          <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/>
+          </svg>
+          <img class="brand-mark" src="./assets/logos/VS%20Code.png" alt="" width="64" height="64" />
+        </div>
+
+        <h1>Designer-quality motion, on a developer&rsquo;s timeline</h1>
+
+        <p class="lead">Browse 100,000+ animations from the editor sidebar, recolor them, then use a code snippet to drop them into your project hosted via CDN</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="https://marketplace.visualstudio.com/items?itemName=lottiefiles.vscode-lottie" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Install from Marketplace
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Hero key-visual — large placeholder for the hero video
+         or lottie. Sits between Hero and Trusted-by logos.
+         TODO: replace with the actual product video / .lottie.
+         ===================================================== -->
+    <section class="hero-visual" aria-hidden="true">
+      <div class="container">
+        <div class="hero-visual-placeholder" data-todo="Hero video or key visual (1080×620)">
+          <span class="hero-visual-label">Video or Key visual</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Trusted by — logo wall, mirrors lottiefiles.com homepage
+         ===================================================== -->
+    <section class="trusted" aria-labelledby="trusted-head">
+      <div class="container">
+        <p class="trusted-head" id="trusted-head">
+          Trusted by <strong>16&nbsp;million+ designers and developers</strong> from over <strong>280,000 companies</strong> worldwide
+        </p>
+        <div class="trusted-logos" role="list">
+          <img role="listitem" src="./assets/logos/trusted/google.svg"    alt="Google"    loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/disney.svg"    alt="Disney"    loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/nike.svg"      alt="Nike"      loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/uber.svg"      alt="Uber"      loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/spotify.svg"   alt="Spotify"   loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/netflix.svg"   alt="Netflix"   loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/microsoft.svg" alt="Microsoft" loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/airbnb.svg"    alt="Airbnb"    loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/amazon.svg"    alt="Amazon"    loading="lazy" />
+          <img role="listitem" src="./assets/logos/trusted/tiktok.svg"    alt="TikTok"    loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Section header — sets up the lead trio (Browse → Integrate → Customize)
+         ===================================================== -->
+    <header class="section-head">
+      <h2>Browse. Customize. Integrate.</h2>
+      <p class="lead">Three sidebar moves. Motion handled right in the sidebar without leaving the editor.</p>
+    </header>
+
+    <!-- =====================================================
+         Lead trio + demoted Preview
+         ===================================================== -->
+    <div class="feature-rows">
+
+      <!-- 01 Library -->
+      <section class="feature-row container" id="library">
+        <div class="feature-row-text">
+          <h2>100,000+ community animations a search away</h2>
+          <p>Search the free and premium LottieFiles library straight from the sidebar. Preview, then drag into your project — no browser tab required.</p>
+        </div>
+        <div class="feature-row-media">
+          <img src="./assets/images/marketplace/browse.png" alt="LottieFiles Explore panel inside VS Code: search field, filter chips, animation thumbnails, and a 'Free Run Complete' widget detail view with playback controls." loading="lazy" />
+        </div>
+      </section>
+
+      <!-- 02 Integrate — KEYPOINT (dark featured card)
+           The killer moment for the dev audience: copy a CDN URL or a
+           framework snippet straight from the sidebar. The mock panel
+           mirrors the real VS Code plugin and the Copy buttons actually
+           write to the clipboard. -->
+      <section class="integrate-keypoint" id="integrate">
+        <div class="container">
+          <div class="integrate-card">
+            <div class="integrate-grid">
+
+              <div class="integrate-text">
+                <h2>CDN URL or framework snippet &mdash; one click each</h2>
+                <p>Pick a hosted URL or a copy-paste snippet, then drop it into your component. No JSON wrangling, no manual hosting.</p>
+
+                <ul class="integrate-bullets">
+                  <li>
+                    <span class="i-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </span>
+                    Asset CDN link with one-click copy
+                  </li>
+                  <li>
+                    <span class="i-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    React, Vue, Angular, Svelte, and vanilla&nbsp;JS
+                  </li>
+                  <li>
+                    <span class="i-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                    </span>
+                    Hosted — update upstream, no redeploy
+                  </li>
+                  <li>
+                    <span class="i-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </span>
+                    Works with any animation in your workspace
+                  </li>
+                </ul>
+
+                <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=lottiefiles.vscode-lottie" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Install from Marketplace
+                </a>
+              </div>
+
+              <!-- Right column: toolbar + two floating panels.
+                   Mirrors the LF Figma Dev Mode card composition:
+                   a small icon pill above an asymmetric stack of two
+                   panels with their own elevation. -->
+              <div class="integrate-mock" role="img" aria-label="Mockup of the LottieFiles integration sidebar inside VS Code">
+
+                <div class="integrate-panels">
+
+                  <!-- Top panel: Animation preview -->
+                  <article class="integrate-panel integrate-panel--preview">
+                    <header class="ip-head">
+                      <span class="ip-title">Animation preview</span>
+                      <button class="ip-mini" type="button" aria-label="Expand" tabindex="-1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      </button>
+                    </header>
+                    <div class="ip-meta">
+                      <span class="ip-tag">
+                        <span class="ip-tag-mark" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 18 L12 12 L19 6"/></svg>
+                        </span>
+                        empty-cart.lottie
+                      </span>
+                      <span class="ip-size">4.5 KB</span>
+                    </div>
+                    <div class="ip-canvas">
+                      <div class="ip-pulse" aria-hidden="true"></div>
+                    </div>
+                    <div class="ip-controls">
+                      <button class="ip-play" type="button" aria-label="Pause" tabindex="-1">
+                        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                      </button>
+                      <div class="ip-track"><div class="ip-fill"></div></div>
+                      <span class="ip-time">642 <span class="ip-time-sep">/</span> 1152</span>
+                    </div>
+                  </article>
+
+                  <!-- Bottom panel: Handoff & Embed — keeps clipboard hooks -->
+                  <article class="integrate-panel integrate-panel--handoff">
+                    <header class="ip-head">
+                      <span class="ip-title">Handoff &amp; Embed</span>
+                      <div class="ip-format-tabs" role="tablist" aria-label="Export format">
+                        <button class="is-active" type="button" role="tab" aria-selected="true">dotLottie</button>
+                        <button type="button" role="tab" aria-selected="false">Lottie JSON</button>
+                      </div>
+                    </header>
+
+                    <div class="ip-field">
+                      <div class="ip-field-head">
+                        <span class="ip-label">Asset link</span>
+                        <button class="im-copy" type="button" data-copy-cdn>
+                          <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                          <span class="im-copy-label">Copy</span>
+                        </button>
+                      </div>
+                      <code class="ip-input" id="im-cdn">https://lottie.host/4b5e9c2a-3f1d-42a8-b6f1-8d2e1a4c7b9e/animation.lottie</code>
+                    </div>
+
+                    <div class="ip-field">
+                      <div class="ip-field-head">
+                        <span class="ip-label">Platform</span>
+                        <button class="im-copy" type="button" data-copy-code>
+                          <svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                          <span class="im-copy-label">Copy</span>
+                        </button>
+                      </div>
+                      <div class="im-fw-tabs" role="tablist" aria-label="Choose framework">
+                        <button class="im-fw is-active" type="button" data-fw="react"   role="tab" aria-selected="true">React</button>
+                        <button class="im-fw"          type="button" data-fw="vue"     role="tab" aria-selected="false">Vue</button>
+                        <button class="im-fw"          type="button" data-fw="angular" role="tab" aria-selected="false">Angular</button>
+                        <button class="im-fw"          type="button" data-fw="svelte"  role="tab" aria-selected="false">Svelte</button>
+                        <button class="im-fw"          type="button" data-fw="js"      role="tab" aria-selected="false">JS</button>
+                      </div>
+                      <pre class="im-code"><code id="im-code"></code></pre>
+                    </div>
+                  </article>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Customize — themes + motion tokens are .lottie features,
+           so the title reads ".lottie" instead of "JSON". -->
+      <section class="feature-row container" id="customize">
+        <div class="feature-row-text">
+          <h2>Recolor animations without writing code</h2>
+          <p>Swap themes, override motion tokens, and match your brand with live preview. Export the customized file when it looks right.</p>
+        </div>
+        <div class="feature-row-media">
+          <img src="./assets/images/marketplace/theming.png" alt="A theming panel inside the editor showing color tokens, theme presets, and a live preview of the animation." loading="lazy" />
+        </div>
+      </section>
+
+      <!-- 04 Preview — demoted to table stakes -->
+      <section class="feature-row container" id="preview">
+        <div class="feature-row-text">
+          <h2>Always-on .lottie playback</h2>
+          <p>Open any <code>.lottie</code> or Lottie JSON file and watch it run inside the editor. Scrub frames, change speed, loop segments, and live-reload while you edit.</p>
+        </div>
+        <div class="feature-row-media">
+          <img src="./assets/images/marketplace/preview.png" alt="A .lottie file open in VS Code with a preview pane showing playback controls and a timeline." loading="lazy" />
+        </div>
+      </section>
+
+      <!-- 05 State machine — was inside Advanced grid; now its own full-width row -->
+      <section class="feature-row container" id="state-machine">
+        <div class="feature-row-text">
+          <h2>State machine testing</h2>
+          <p>Trigger transitions, debug states visually, and walk through every flow of a dotLottie file. Built for game UI, onboarding flows, and interactive product moments.</p>
+        </div>
+        <div class="feature-row-media">
+          <img src="./assets/images/marketplace/state-machine.png" alt="A state machine view in the editor showing transitions, triggers, and a visual graph of states." loading="lazy" />
+        </div>
+      </section>
+
+      <!-- 06 Workspace — was inside Advanced grid; now its own full-width row -->
+      <section class="feature-row container" id="workspace">
+        <div class="feature-row-text">
+          <h2>Workspace integration</h2>
+          <p>Sign in with OAuth to reach private team folders, host new uploads via CDN, and stay in sync with the rest of the team.</p>
+        </div>
+        <div class="feature-row-media">
+          <img src="./assets/images/marketplace/workspace.png" alt="A signed-in LottieFiles workspace inside VS Code, with team folders and private animations listed in the sidebar." loading="lazy" />
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =====================================================
+         Workflow strip — single read-through line
+         ===================================================== -->
+    <section class="workflow" id="workflow">
+      <div class="container">
+        <header class="section-head">
+          <h2>From file to ship, in one window</h2>
+        </header>
+        <ol class="workflow-steps" aria-label="Five-step LottieFiles workflow inside the editor">
+          <li class="workflow-step">
+            <span class="workflow-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <h4>Find</h4>
+            <p>Search the library or open a workspace file.</p>
+          </li>
+          <li class="workflow-step">
+            <span class="workflow-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </span>
+            <h4>Customize</h4>
+            <p>Recolor, swap themes, tweak motion tokens.</p>
+          </li>
+          <li class="workflow-step">
+            <span class="workflow-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <h4>Integrate</h4>
+            <p>Copy a framework-ready snippet.</p>
+          </li>
+          <li class="workflow-step">
+            <span class="workflow-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <h4>Validate</h4>
+            <p>Lint with schema validation and CI.</p>
+          </li>
+          <li class="workflow-step">
+            <span class="workflow-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </span>
+            <h4>Ship</h4>
+            <p>Hand off via CDN or commit in place.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Developer tooling — image + checklist (Figma Dev Mode pattern)
+         ===================================================== -->
+    <section class="dev-tools" id="dev-tools">
+      <div class="container">
+        <div class="dev-card">
+          <div class="dev-row">
+            <div class="dev-text">
+              <h2>Built for the way your code already works</h2>
+              <p>First-class .lottie.json support — same muscle memory as the rest of your codebase.</p>
+              <ul class="dev-list">
+                <li>
+                  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  IntelliSense and autocomplete across every property
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  Schema validation with inline errors and quick fixes
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  TypeScript type generation from .lottie files
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  GitHub Actions, pre-commit hooks, and .relottierc.json
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  Hover documentation for every field
+                </li>
+              </ul>
+              <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=lottiefiles.vscode-lottie" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Install from Marketplace
+              </a>
+            </div>
+            <div class="dev-media">
+              <img src="./assets/images/marketplace/devtooling.png" alt="A .lottie.json file open in VS Code with autocomplete, schema validation hints, and hover documentation visible." loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Final CTA
+         ===================================================== -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Motion belongs where the code is</h2>
+        <p>Install LottieFiles in VS Code, Cursor, or Windsurf and ship animations the same day you open the file.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="https://marketplace.visualstudio.com/items?itemName=lottiefiles.vscode-lottie" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Install from Marketplace
+          </a>
+        </div>
+        <p class="install-note">$ ext install lottiefiles.vscode-lottie</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FAQ
+         ===================================================== -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2>Frequently asked Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Which editors does it support?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Visual Studio Code 1.85+, Cursor, and Windsurf. The same VSIX build runs in all three.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Do I need a LottieFiles account?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>You can preview and edit local files without an account. Signing in unlocks workspace browsing, CDN hosting, and access to private team assets.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              What&rsquo;s the difference between .lottie and .json?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>.json is the original Lottie schema. .lottie is a compressed bundle that can carry themes, state machines, and embedded assets in a single file — recommended for production.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Is the extension free?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Yes — install from the Marketplace at no cost. Workspace features and CDN hosting follow your LottieFiles plan.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              How do I install on Cursor or Windsurf?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Open the Extensions panel, search LottieFiles, and click Install. Or grab a .vsix build and install manually.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Can I use it without writing JSON by hand?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Yes. Browse and drop animations from the library, recolor them visually, generate a framework snippet, and you&rsquo;re done — the JSON stays under the hood.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Design Barn Inc. — LottieFiles for VS Code prototype</span>
+      <span class="footer-links">
+        <a href="https://marketplace.visualstudio.com/items?itemName=lottiefiles.vscode-lottie" target="_blank" rel="noopener">Marketplace listing</a>
+        <a href="https://lottiefiles.com" target="_blank" rel="noopener">lottiefiles.com</a>
+        <a href="https://help.lottiefiles.com" target="_blank" rel="noopener">Support</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1561 @@
+/* =============================================================
+   LottieFiles for VS Code — Landing prototype (v2 — lighter rhythm)
+   Inspired by lottiefiles.com/plugins/figma: one visual per section,
+   short copy, alternating layout, generous vertical breathing room.
+
+   Tokens from the LottieFiles × shadcn system:
+   DM Sans + JetBrains Mono · zinc neutrals · teal primary
+   1px borders · 6–12px radii · restrained shadows · no gradients
+   ============================================================= */
+
+/* ---------- Fonts (vendored TTF / WOFF2) ---------- */
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("./assets/fonts/DMSans-Light.ttf")     format("truetype"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/DMSans-Regular.ttf")   format("truetype"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fonts/DMSans-Medium.ttf")    format("truetype"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("./assets/fonts/DMSans-SemiBold.ttf")  format("truetype"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/fonts/DMSans-Bold.ttf")      format("truetype"); }
+@font-face { font-family: "DM Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("./assets/fonts/DMSans-ExtraBold.ttf") format("truetype"); }
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("./assets/fonts/JetBrainsMono-latin.woff2") format("woff2");
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --zinc-50:  #FAFAFA;
+  --zinc-100: #F4F4F5;
+  --zinc-200: #E4E4E7;
+  --zinc-300: #D4D4D8;
+  --zinc-400: #A1A1AA;
+  --zinc-500: #71717A;
+  --zinc-700: #3F3F46;
+  --zinc-800: #27272A;
+  --zinc-900: #18181B;
+  --zinc-950: #09090B;
+
+  --teal-500: #019D91;
+  --teal-600: #017A70;
+  --teal-50:  #E6F5F3;
+  --lf-green: #00DDB3;
+
+  --bg:            #FFFFFF;
+  --bg-faint:      var(--zinc-50);
+  --bg-muted:      var(--zinc-100);
+  --bg-inverse:    var(--zinc-950);
+  --fg:            var(--zinc-950);
+  --fg-heading:    #20272C;   /* matches lottiefiles.com display copy */
+  --fg-muted:      var(--zinc-500);
+  --fg-subtle:     var(--zinc-400);
+  --fg-inverse:    #FAFAFA;
+  --border:        var(--zinc-200);
+  --border-strong: var(--zinc-300);
+  --primary:       var(--teal-500);
+  --primary-hover: var(--teal-600);
+  --primary-fg:    #FFFFFF;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.08), 0 1px 2px 0 rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 16px 32px -8px rgba(0,0,0,0.10), 0 8px 16px -4px rgba(0,0,0,0.06);
+
+  --container: 1200px;
+  --gutter: 20px;
+  --nav-h: 112px;  /* topbar 64 + subnav 48 */
+}
+
+@media (min-width: 768px)  { :root { --gutter: 40px; } }
+@media (min-width: 1024px) { :root { --gutter: 56px; } }
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html:focus-within { scroll-padding-top: calc(var(--nav-h) + 16px); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+p { margin: 0; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px; top: 0;
+  padding: 8px 12px;
+  background: var(--bg-inverse);
+  color: var(--fg-inverse);
+  border-radius: var(--radius-sm);
+  z-index: 100;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Typography ----------
+   Matches lottiefiles.com Framer display copy:
+   DM Sans Medium (500) · #20272C · slack tracking (-0.02em) ·
+   line-height ~1.15. The H1 caps at 54px on desktop (same as the
+   Figma plugin landing page) instead of pushing toward 60–64px.
+*/
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--fg-heading);
+  letter-spacing: -0.02em;
+}
+
+.h1, h1 {
+  font-size: clamp(2rem, 1.45rem + 2.6vw, 3.375rem); /* 32 → 54 */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.h2, h2 {
+  font-size: clamp(1.5rem, 1.05rem + 2vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.h3, h3 {
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h4 { font-size: 0.9375rem; line-height: 1.3; font-weight: 600; }
+
+.lead {
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+.muted { color: var(--fg-muted); }
+
+code, .code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--bg-muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--fg);
+}
+/* Inside dark mock panels, code should be transparent so the dark surface shows through. */
+.integrate-panel code,
+.integrate-panel .ip-input,
+.integrate-panel .im-code,
+.integrate-panel .im-code code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  white-space: nowrap;
+}
+.btn-lg { height: 48px; padding: 0 24px; font-size: 15px; }
+
+.btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+.btn-outline { background: transparent; color: var(--fg); border-color: var(--border-strong); }
+.btn-outline:hover { background: var(--bg-muted); }
+
+.btn svg { width: 16px; height: 16px; }
+
+/* ---------- LottieFiles-style site header ----------
+   Two-row "fake" header that mirrors lottiefiles.com chrome:
+   top bar (logo + menus + tools) and a product sub-nav with
+   "LottieFiles for VS Code" as the active tab. Links are
+   decorative for this prototype.
+*/
+.lf-site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+}
+
+/* Top bar */
+.lf-topbar { }
+.lf-topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.lf-logo { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.lf-logo img { height: 26px; width: auto; display: block; }
+
+.lf-menu {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+@media (min-width: 1080px) { .lf-menu { display: flex; } }
+.lf-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-heading);
+  border-radius: var(--radius-sm);
+  transition: background-color 150ms ease;
+}
+.lf-menu a:hover { background: var(--bg-faint); }
+.lf-menu .caret { width: 12px; height: 12px; color: var(--fg-muted); }
+
+.lf-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lf-search {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px 0 14px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  color: var(--fg-muted);
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 280px;
+  cursor: text;
+  white-space: nowrap;
+}
+@media (min-width: 768px) { .lf-search { display: inline-flex; } }
+.lf-search .search-icon { width: 14px; height: 14px; color: var(--fg-muted); }
+.lf-search-text { flex: 1; }
+.lf-search-kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.lf-lang {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-heading);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (min-width: 900px) { .lf-lang { display: inline-flex; } }
+.lf-lang > svg:first-child { width: 14px; height: 14px; color: var(--fg-muted); }
+.lf-lang .caret { width: 12px; height: 12px; color: var(--fg-muted); }
+
+.lf-dashboard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  background: var(--teal-500);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+.lf-dashboard:hover { background: var(--teal-600); }
+
+.lf-avatar {
+  display: none;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(circle at 50% 38%, #FBC074 0%, #E89B57 55%, transparent 56%),
+    linear-gradient(180deg, #FFE2B8 0%, #FFCEA0 100%);
+  border: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+@media (min-width: 640px) { .lf-avatar { display: inline-block; } }
+
+/* Sub-nav: product tabs */
+.lf-subnav {
+  background: var(--bg);
+}
+.lf-subnav-inner {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 48px;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.lf-subnav-inner::-webkit-scrollbar { display: none; }
+.lf-subnav-inner a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+.lf-subnav-inner a:first-child { padding-left: 0; }
+.lf-subnav-inner a:hover { color: var(--fg-heading); }
+.lf-subnav-inner a.is-active {
+  color: var(--fg-heading);
+  font-weight: 600;
+}
+.lf-subnav-inner a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--teal-500);
+  border-radius: 2px;
+}
+.lf-subnav-inner a.is-active:first-child::after { left: 0; }
+
+/* ---------- Hero (LIGHT, text-led) ---------- */
+.hero {
+  position: relative;
+  text-align: center;
+  padding-block: clamp(72px, 9vw, 140px) clamp(64px, 7vw, 120px);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(1, 157, 145, 0.05), transparent 70%),
+    var(--bg);
+  /* Single very-soft tint at top; surface still reads as flat. */
+  overflow: hidden;
+}
+
+/* Hero composite mark — sized + spaced to match the
+   LottieFiles for Figma landing page composite: 64px marks
+   sitting almost shoulder-to-shoulder with a slim "+" tucked
+   between them. Small visible gap → punchier brand pairing. */
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.hero-brand .brand-mark { width: 64px; height: 64px; flex: 0 0 auto; }
+.hero-brand .plus { width: 16px; height: 16px; color: var(--fg-subtle); flex: 0 0 auto; }
+
+.hero h1 {
+  max-width: 18ch;
+  margin: 0 auto 20px;
+  /* color inherits from the global heading rule (#20272C) */
+}
+
+.hero .lead {
+  max-width: 56ch;
+  margin: 0 auto 36px;
+}
+
+.hero-ctas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.hero-proof {
+  font-size: 13.5px;
+  color: var(--fg-muted);
+}
+.hero-proof strong { color: var(--fg); font-weight: 600; }
+
+/* ---------- TODO / placeholder markers ----------
+   Visible in the prototype so the page surfaces what still needs work.
+   Two flavors:
+     .is-placeholder — for a visual area (dashed teal outline + corner badge)
+     [data-todo]     — for any element with TODO context; renders a small
+                       inline pill from the attribute value
+*/
+.is-placeholder {
+  position: relative;
+  outline: 2px dashed var(--primary);
+  outline-offset: -2px;
+}
+.is-placeholder::before {
+  content: "TODO · " attr(data-todo);
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+
+/* ---------- Hero key-visual placeholder ----------
+   Sits flush below the Hero. Acts as the large video / lottie slot
+   the page is built around. Uses --zinc-400 gray to read clearly as
+   "not yet filled in"; aspect-ratio mirrors the Figma source (1080:620). */
+.hero-visual {
+  background: var(--bg);
+  padding-block: 0 clamp(64px, 7vw, 112px);
+}
+.hero-visual-placeholder {
+  width: 100%;
+  aspect-ratio: 1080 / 620;
+  background: var(--zinc-400);
+  border-radius: clamp(20px, 2vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-visual-label {
+  color: #FFFFFF;
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ---------- Trusted by band (mirrors lottiefiles.com homepage) ---------- */
+.trusted {
+  padding-block: clamp(40px, 4vw, 64px);
+  background: var(--bg-faint);
+}
+.trusted .trusted-head {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--fg-muted);
+  margin-bottom: 28px;
+  max-width: 64ch;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+.trusted .trusted-head strong { color: var(--fg); font-weight: 600; }
+.trusted-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+}
+.trusted-logos img {
+  max-height: 22px;
+  width: auto;
+  max-width: 84px;
+  object-fit: contain;
+  opacity: 0.78;
+  transition: opacity 200ms ease;
+}
+.trusted-logos img:hover { opacity: 1; }
+@media (min-width: 900px) {
+  .trusted-logos { gap: 18px 32px; }
+  .trusted-logos img { max-height: 24px; max-width: 92px; }
+}
+
+/* ---------- Section heading (used sparingly) ---------- */
+.section-head {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 720px;
+  padding-block: clamp(80px, 8vw, 120px) 8px;
+}
+.section-head.compact { padding-block: clamp(64px, 6vw, 96px) 8px; }
+.section-head h2 { margin-bottom: 12px; }
+
+/* ---------- Alternating feature rows ---------- */
+.feature-rows { padding-bottom: clamp(40px, 5vw, 80px); }
+
+.feature-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;   /* text + media both anchored to top */
+  gap: 32px;
+  padding-block: clamp(56px, 6vw, 96px);
+}
+.feature-row-text {
+  /* belt-and-suspenders for top-left typo alignment across browsers */
+  align-self: start;
+  text-align: left;
+}
+/* (full-width row dividers removed — sections now lean on background
+   tone shifts to delineate, matching the lottiefiles.com Framer pages) */
+
+@media (min-width: 900px) {
+  /* Figma bleed pattern: text gets a tighter left column; the media is the
+     visual hero on the right (or left for `.reverse`), getting nearly 2x the
+     horizontal weight. */
+  .feature-row { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.55fr); gap: 56px; }
+  .feature-row.reverse .feature-row-text { order: 2; }
+  .feature-row.reverse .feature-row-media { order: 1; }
+}
+
+.feature-row-text { max-width: 440px; }
+.feature-row-text .row-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.feature-row-text h2 {
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.feature-row-text p {
+  font-size: 1.0625rem;
+  color: var(--fg-muted);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.row-tags {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.row-tags li {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.feature-row-media {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-faint);
+  box-shadow: var(--shadow-md);
+}
+.feature-row-media img {
+  width: 100%;
+  aspect-ratio: 1376 / 870;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Library mini-grid placeholder (inside Browse row) */
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 20px;
+  background: var(--bg);
+}
+@media (min-width: 600px) { .lib-grid { gap: 10px; padding: 24px; } }
+
+.lib-tile {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--bg-faint);
+  position: relative;
+  overflow: hidden;
+}
+.lib-tile svg { width: 28px; height: 28px; }
+.lib-tile:nth-child(odd)  { background: rgba(1, 157, 145, 0.05); }
+.lib-tile:nth-child(3n)   { background: rgba(0, 221, 179, 0.07); color: #017A70; }
+.lib-tile:nth-child(5n)   { background: var(--bg-muted); color: var(--fg-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lib-tile svg { transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+  .lib-tile:hover svg { transform: scale(1.15) rotate(-4deg); }
+}
+
+/* ---------- Integrate keypoint — dark featured card ----------
+   The killer moment for the dev audience: "you can ship this in
+   one click." Composition mirrors the LF Figma Dev Mode card —
+   a deep dark surface with refined typography on the left, a
+   small mode toolbar above, and two asymmetric floating panels
+   on the right. Clipboard hooks (data-copy-cdn, data-copy-code,
+   .im-fw, #im-code) survive intact for the JS layer. */
+
+.integrate-keypoint {
+  padding-block: clamp(56px, 6vw, 104px);
+}
+
+.integrate-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 88% 6%, rgba(91, 214, 202, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 96%, rgba(1, 157, 145, 0.10), transparent 38%),
+    #07090C;
+  color: var(--fg-inverse);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: clamp(24px, 2.8vw, 36px);
+  padding: clamp(40px, 5vw, 88px) clamp(32px, 4vw, 72px);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Faint grid noise — adds quiet texture without dominating. */
+.integrate-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse 70% 70% at 80% 30%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 80% 30%, #000 30%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.integrate-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 48px;
+}
+@media (min-width: 960px) {
+  .integrate-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: 64px;
+    align-items: center;
+  }
+}
+
+.integrate-text { max-width: 460px; padding-top: clamp(0px, 1vw, 16px); }
+.integrate-text .row-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #5BD6CA;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.integrate-text h2 {
+  color: #fff;
+  font-size: clamp(2rem, 1.45rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.integrate-text > p {
+  color: rgba(255,255,255,0.62);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.integrate-bullets {
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.integrate-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+.integrate-bullets .i-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(91, 214, 202, 0.08);
+  border: 1px solid rgba(91, 214, 202, 0.18);
+  border-radius: 9px;
+  color: #5BD6CA;
+}
+.integrate-bullets .i-icon svg { width: 15px; height: 15px; }
+
+.integrate-card .btn-primary {
+  background: var(--teal-500);
+  border-color: var(--teal-500);
+  height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.integrate-card .btn-primary:hover {
+  background: var(--teal-600);
+  border-color: var(--teal-600);
+}
+
+/* ===== Right column: toolbar + two floating panels ===== */
+.integrate-mock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.integrate-toolbar {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.integrate-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 32px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.integrate-toolbar button:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.integrate-toolbar button.is-active {
+  background: rgba(91, 214, 202, 0.16);
+  color: #5BD6CA;
+}
+.integrate-toolbar button svg { width: 16px; height: 16px; }
+
+.integrate-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  .integrate-panels {
+    position: relative;
+    display: block;
+    min-height: 520px;
+  }
+  .integrate-panel--preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 76%;
+    z-index: 1;
+  }
+  .integrate-panel--handoff {
+    position: absolute;
+    top: 36%;
+    right: 0;
+    width: 80%;
+    z-index: 2;
+  }
+}
+
+.integrate-panel {
+  background: #11161D;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  overflow: hidden;
+}
+
+.integrate-panel .ip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.integrate-panel .ip-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+}
+.integrate-panel .ip-mini {
+  display: grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+.integrate-panel .ip-mini svg { width: 13px; height: 13px; }
+.integrate-panel .ip-mini:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); }
+
+/* ---- Preview panel ---- */
+.integrate-panel--preview .ip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px 10px;
+}
+.integrate-panel--preview .ip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.78);
+}
+.integrate-panel--preview .ip-tag-mark {
+  display: grid;
+  place-items: center;
+  width: 18px; height: 18px;
+  background: var(--lf-green);
+  border-radius: 5px;
+}
+.integrate-panel--preview .ip-tag-mark svg { width: 11px; height: 11px; }
+.integrate-panel--preview .ip-size {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.4);
+}
+
+.integrate-panel--preview .ip-canvas {
+  position: relative;
+  margin: 0 16px;
+  border-radius: 10px;
+  aspect-ratio: 16 / 8.5;
+  overflow: hidden;
+  background:
+    /* Checkerboard, very subtle — the canonical "transparency" pattern */
+    linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.025) 75%) 0 0 / 16px 16px,
+    linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.025) 75%) 8px 8px / 16px 16px,
+    #0B1015;
+  display: grid;
+  place-items: center;
+}
+.integrate-panel--preview .ip-pulse {
+  width: clamp(72px, 9vw, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(91, 214, 202, 0.85) 0%, rgba(91, 214, 202, 0.32) 38%, transparent 70%);
+  filter: blur(0.5px);
+  animation: ip-pulse 3.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes ip-pulse {
+  0%, 100% { transform: scale(0.86); opacity: 0.55; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .integrate-panel--preview .ip-pulse { animation: none; opacity: 0.85; transform: none; }
+}
+
+.integrate-panel--preview .ip-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 18px;
+}
+.integrate-panel--preview .ip-play {
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  background: var(--lf-green);
+  border: 0;
+  border-radius: 50%;
+  color: #052420;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.integrate-panel--preview .ip-play:hover { background: #00C49E; transform: scale(1.05); }
+.integrate-panel--preview .ip-play svg { width: 11px; height: 11px; }
+.integrate-panel--preview .ip-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.integrate-panel--preview .ip-fill {
+  width: 56%; height: 100%;
+  background: var(--lf-green);
+  border-radius: 2px;
+}
+.integrate-panel--preview .ip-time {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.42);
+  letter-spacing: 0.02em;
+}
+.integrate-panel--preview .ip-time-sep { opacity: 0.5; margin: 0 2px; }
+
+/* ---- Handoff panel ---- */
+.integrate-panel--handoff .ip-head { border-bottom: 1px solid rgba(255,255,255,0.06); }
+.integrate-panel--handoff .ip-format-tabs {
+  display: inline-flex;
+  gap: 0;
+  padding: 3px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 7px;
+}
+.integrate-panel--handoff .ip-format-tabs button {
+  padding: 4px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.integrate-panel--handoff .ip-format-tabs button.is-active {
+  background: #11161D;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.integrate-panel--handoff .ip-field {
+  padding: 14px 16px;
+}
+.integrate-panel--handoff .ip-field + .ip-field { border-top: 1px solid rgba(255,255,255,0.05); }
+
+.integrate-panel--handoff .ip-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.integrate-panel--handoff .ip-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.45);
+}
+.integrate-panel--handoff .ip-input {
+  display: block;
+  background: rgba(0,0,0,0.32);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.88);
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.integrate-panel--handoff .ip-input::-webkit-scrollbar { height: 4px; }
+.integrate-panel--handoff .ip-input::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+/* The framework tabs and code block inside the handoff panel */
+.integrate-panel--handoff .im-fw-tabs {
+  background: rgba(0,0,0,0.32);
+  border: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 10px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.integrate-panel--handoff .im-fw-tabs::-webkit-scrollbar { display: none; }
+.integrate-panel--handoff .im-fw { color: rgba(255,255,255,0.55); }
+.integrate-panel--handoff .im-fw.is-active {
+  background: #11161D;
+  color: #fff;
+}
+.integrate-panel--handoff .im-code {
+  margin: 0;
+  background: rgba(0,0,0,0.32);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #D4D4D4;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 220px;
+  tab-size: 2;
+}
+.integrate-panel--handoff .im-code::-webkit-scrollbar { height: 6px; width: 6px; }
+.integrate-panel--handoff .im-code::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+
+/* Copy button — works as either an inline pill or an overlay icon */
+.im-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid #3E3E42;
+  border-radius: 6px;
+  color: #CCCCCC;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.im-copy:hover { background: #2A2D2E; border-color: #565659; color: #fff; }
+.im-copy:focus-visible {
+  outline: 2px solid #5BD6CA;
+  outline-offset: 2px;
+}
+.im-copy svg { width: 13px; height: 13px; }
+.im-copy .ic-check { display: none; }
+.im-copy.is-copied {
+  background: rgba(91, 214, 202, 0.16);
+  border-color: rgba(91, 214, 202, 0.42);
+  color: #5BD6CA;
+}
+.im-copy.is-copied .ic-copy { display: none; }
+.im-copy.is-copied .ic-check { display: inline; }
+
+.im-copy--icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+/* Framework tab strip */
+.im-fw-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #181818;
+  border: 1px solid #3E3E42;
+  border-radius: 7px;
+  flex-wrap: wrap;
+}
+.im-fw {
+  padding: 5px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.im-fw:hover { color: #E5E7EB; }
+.im-fw.is-active { background: #2D2D30; color: #fff; }
+.im-fw:focus-visible {
+  outline: 2px solid #5BD6CA;
+  outline-offset: 1px;
+}
+
+/* Code block */
+.im-code-wrap {
+  position: relative;
+  background: #181818;
+  border: 1px solid #3E3E42;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.im-code {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  color: #D4D4D4;
+  white-space: pre;
+  overflow-x: auto;
+  max-height: 260px;
+  overflow-y: auto;
+  tab-size: 2;
+}
+.im-code::-webkit-scrollbar { height: 8px; width: 8px; }
+.im-code::-webkit-scrollbar-thumb { background: #3E3E42; border-radius: 4px; }
+
+/* Syntax tokens — VS Code Dark+ inspired */
+.im-code .tk-kw   { color: #C586C0; }     /* keywords */
+.im-code .tk-str  { color: #CE9178; }     /* strings */
+.im-code .tk-cmt  { color: #6A9955; font-style: italic; }  /* comments */
+.im-code .tk-cls  { color: #4EC9B0; }     /* PascalCase classes/components */
+.im-code .tk-attr { color: #9CDCFE; }     /* attributes / props */
+.im-code .tk-fn   { color: #DCDCAA; }     /* decorators / functions */
+.im-code .tk-pun  { color: #808080; }     /* punctuation */
+
+/* ---------- Integration paths (inside the Integrate row) ---------- */
+.integration-paths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+@media (min-width: 520px) { .integration-paths { grid-template-columns: 1fr 1fr; } }
+
+.integration-paths .path {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-faint);
+}
+.integration-paths .path-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.integration-paths .path-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--fg);
+  background: transparent;
+  padding: 0;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+.integration-paths .path-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.integration-paths .path-chips span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg);
+  padding: 3px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.integration-paths .path-note {
+  font-size: 12px;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+/* ---------- Advanced (secondary-persona) section ---------- */
+.advanced {
+  background: var(--bg-faint);
+  padding-block: clamp(72px, 7vw, 120px);
+}
+.advanced .section-head { padding-block: 0 36px; }
+.advanced .section-head .row-eyebrow { display: block; margin-bottom: 10px; }
+
+.advanced-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 820px) { .advanced-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+
+.advanced-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.advanced-card .advanced-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.advanced-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.advanced-card p  { font-size: 14.5px; color: var(--fg-muted); line-height: 1.55; margin-bottom: 14px; }
+.advanced-card .row-tags { margin-bottom: 22px; }
+
+.advanced-media {
+  margin-top: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-faint);
+}
+.advanced-media img {
+  width: 100%;
+  aspect-ratio: 1376 / 870;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ---------- Workflow strip ---------- */
+.workflow {
+  background: var(--bg-faint);
+  padding-block: clamp(72px, 7vw, 120px);
+}
+.workflow .section-head { padding-block: 0 28px; }
+
+.workflow-steps {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  counter-reset: step;
+}
+@media (min-width: 720px)  { .workflow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.workflow-step {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+.workflow-step-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+.workflow-step-icon svg { width: 100%; height: 100%; }
+.workflow-step h4 { margin: 0 0 6px; font-size: 15px; }
+.workflow-step p  { font-size: 13.5px; color: var(--fg-muted); line-height: 1.5; }
+
+/* ---------- Developer tooling — dark card on light section ----------
+   Mirrors the .integrate-card pattern: light page background, a dark
+   rounded card holds the heading, checklist, CTA, and a dev mockup. */
+.dev-tools {
+  background: var(--bg);
+  padding-block: clamp(56px, 6vw, 104px);
+}
+.dev-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 88% 6%, rgba(91, 214, 202, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 96%, rgba(1, 157, 145, 0.10), transparent 38%),
+    #07090C;
+  color: var(--fg-inverse);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: clamp(24px, 2.8vw, 36px);
+  padding: clamp(40px, 5vw, 88px) clamp(32px, 4vw, 72px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.dev-card h2 { color: var(--fg-inverse); }
+
+.dev-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;   /* top-aligned typography */
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 900px) {
+  /* text LEFT (compact), mockup RIGHT (dominant) — matches Figma layout */
+  .dev-row { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr); gap: 64px; }
+}
+
+.dev-media {
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+  box-shadow: var(--shadow-lg);
+}
+.dev-media img {
+  width: 100%;
+  aspect-ratio: 1376 / 870;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dev-text { max-width: 460px; }
+.dev-text h2 {
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.dev-text > p {
+  font-size: 1.0625rem;
+  color: rgba(250,250,250,0.7);
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+
+.dev-list {
+  list-style: none;
+  margin: 0 0 28px; /* breathing room before the Install CTA below */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dev-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  color: rgba(250,250,250,0.9);
+  line-height: 1.4;
+}
+.dev-list li .check {
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  margin-top: 3px;
+  display: grid; place-items: center;
+  color: #5BD6CA;
+  /* no background — naked icon per spec */
+}
+.dev-list li .check svg { width: 18px; height: 18px; stroke-width: 2.5; }
+
+/* Inside the dark dev-card, any inline <code> should sit on the card
+   surface, not on the global light pill background. */
+.dev-card code,
+.dev-card .dev-list li code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* ---------- Support strip ---------- */
+.support {
+  padding-block: clamp(72px, 6vw, 96px);
+  text-align: center;
+}
+.support h2 { margin-bottom: 28px; }
+.support .support-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) { .support .support-pair { grid-template-columns: 1fr 1fr; } }
+
+.support-pair .label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fg-subtle);
+  margin-bottom: 14px;
+}
+.support-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.support-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--bg-faint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.support-list li svg { width: 14px; height: 14px; color: var(--primary); }
+
+/* ---------- Final CTA ---------- */
+.final-cta {
+  background: var(--bg-inverse);
+  color: var(--fg-inverse);
+  text-align: center;
+  padding-block: clamp(80px, 8vw, 140px);
+}
+.final-cta h2 { color: var(--fg-inverse); margin-bottom: 16px; max-width: 18ch; margin-inline: auto; }
+.final-cta p  { color: rgba(250,250,250,0.7); max-width: 56ch; margin: 0 auto 32px; }
+/* Primary inherits design-system teal (--teal-500). The outline only
+   needs a translucent light border so it's visible on the dark bg. */
+.final-cta .btn-outline { color: var(--fg-inverse); border-color: rgba(255,255,255,0.22); background: transparent; }
+.final-cta .btn-outline:hover { background: rgba(255,255,255,0.06); }
+.final-cta .cta-row { display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.final-cta .install-note {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: rgba(250,250,250,0.5);
+}
+
+/* ---------- FAQ ---------- */
+.faq { padding-block: clamp(72px, 7vw, 120px); }
+.faq .container { max-width: 800px; }
+.faq h2 { text-align: center; margin-bottom: 32px; }
+
+.faq-list { border-top: 1px solid var(--border); }
+.faq-list details { border-bottom: 1px solid var(--border); }
+
+.faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary .chev {
+  width: 18px; height: 18px;
+  color: var(--fg-muted);
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}
+.faq-list details[open] summary .chev { transform: rotate(180deg); }
+
+.faq-list .faq-body {
+  padding: 0 4px 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+.faq-list .faq-body p + p { margin-top: 10px; }
+.faq-list .faq-body code { background: var(--bg-muted); }
+.faq-list .faq-body a { color: var(--primary); border-bottom: 1px dashed currentColor; }
+
+/* In summary text, neutralize the inline <code> chip so titles flow
+   naturally with the rest of the heading instead of breaking visually. */
+.faq-list summary code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: 32px;
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site-footer a { color: var(--fg-muted); }
+.site-footer a:hover { color: var(--fg); }
+.site-footer .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}
